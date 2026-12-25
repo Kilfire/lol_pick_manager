@@ -168,6 +168,47 @@ TRANSLATIONS: dict[str, dict[str, str]] = {
     # ── Тип команды ──────────────────────────────────────────────────────────
     "team_ours":         {"ru": "Наша команда",  "en": "Our team"},
     "team_enemy":        {"ru": "Противники",     "en": "Opponents"},
+
+    # ── Вкладки ──────────────────────────────────────────────────────────────
+    "tab_presets":       {"ru": "📋 Пресеты",      "en": "📋 Presets"},
+    "tab_draft":         {"ru": "⚔ Драфт",        "en": "⚔ Draft"},
+
+    # ── Драфт ────────────────────────────────────────────────────────────────
+    "draft_side_blue":   {"ru": "Синяя сторона",   "en": "Blue side"},
+    "draft_side_red":    {"ru": "Красная сторона", "en": "Red side"},
+    "draft_side_blue_short": {"ru": "Синие",       "en": "Blue"},
+    "draft_side_red_short":  {"ru": "Красные",     "en": "Red"},
+    "draft_preset_label": {"ru": "Пресет:",        "en": "Preset:"},
+    "draft_allies_label": {"ru": "Союзники:",      "en": "Allies:"},
+    "btn_draft_undo":    {"ru": "↶ Отменить пик",  "en": "↶ Undo pick"},
+    "btn_draft_reset":   {"ru": "⟲ Сбросить драфт","en": "⟲ Reset draft"},
+    "btn_draft_pick":    {"ru": "✔ Выбрать",       "en": "✔ Pick"},
+    "draft_turn":        {"ru": "Ход {n} из {total}", "en": "Pick {n} of {total}"},
+    "draft_tag_ally":    {"ru": "союзники",        "en": "allies"},
+    "draft_tag_enemy":   {"ru": "противник",       "en": "enemy"},
+    "draft_finished":    {"ru": "Драфт завершён",  "en": "Draft complete"},
+    "draft_pool_title":  {"ru": "Пул: {name}",     "en": "Pool: {name}"},
+    "draft_pool_none":   {"ru": "Пресет не выбран","en": "No preset selected"},
+    "draft_search_ph":   {"ru": "Поиск по имени...","en": "Search by name..."},
+    "draft_all_positions": {"ru": "Все роли",      "en": "All roles"},
+    "draft_pool_empty":  {"ru": "В пуле нет доступных чемпионов", "en": "No champions available in the pool"},
+    "draft_hints_title": {"ru": "💡 Подсказки для союзников ({side})",
+                          "en": "💡 Hints for allies ({side})"},
+    "draft_missing":     {"ru": "Не хватает: {list}", "en": "Missing: {list}"},
+    "draft_all_covered": {"ru": "Всё закрыто ✔",   "en": "All covered ✔"},
+    "draft_picks_left":  {"ru": "Осталось пиков: {n}", "en": "Picks left: {n}"},
+    "draft_too_many_needs": {"ru": "Недостающих ролей больше, чем пиков — ищите чемпионов, которые закрывают сразу несколько.",
+                             "en": "More needs than picks left — look for champions that cover several at once."},
+    "draft_recommended": {"ru": "★ закрывает: {list}", "en": "★ covers: {list}"},
+    "draft_reset_confirm": {"ru": "Сбросить все пики драфта?", "en": "Reset all draft picks?"},
+
+    # ── Потребности состава ──────────────────────────────────────────────────
+    "need_peel":         {"ru": "Пил",     "en": "Peel"},
+    "need_ad":           {"ru": "АД",      "en": "AD"},
+    "need_ap":           {"ru": "АП",      "en": "AP"},
+    "need_heal":         {"ru": "Хил",     "en": "Heal"},
+    "need_engage":       {"ru": "Энгейдж", "en": "Engage"},
+    "need_tank":         {"ru": "Танк",    "en": "Tank"},
 }
 
 

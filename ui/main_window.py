@@ -9,7 +9,7 @@ from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout,
     QLabel, QPushButton, QListWidget, QListWidgetItem,
     QSplitter, QStatusBar, QMenuBar, QMenu, QInputDialog,
-    QFileDialog, QMessageBox, QFrame, QToolBar, QComboBox,
+    QFileDialog, QMessageBox, QFrame, QToolBar, QComboBox, QTabWidget,
 )
 from PyQt6.QtCore import Qt, QThread, pyqtSignal, QSize
 from PyQt6.QtGui import QAction, QFont, QColor
@@ -20,6 +20,7 @@ from core.i18n import tr, lang_manager
 from ui.champion_table import ChampionTable
 from ui.champion_dialog import ChampionDialog
 from ui.google_dialog import GoogleSheetsDialog
+from ui.draft_tab import DraftTab
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PRESETS_DIR = os.path.join(BASE_DIR, "presets")
@@ -252,7 +253,13 @@ class MainWindow(QMainWindow):
         splitter.setSizes([220, 900])
         splitter.setHandleWidth(2)
 
-        mainLayout.addWidget(splitter, 1)
+        # Вкладки: пресеты (прежний интерфейс) и драфт
+        self.tabs = QTabWidget()
+        self.tabs.addTab(splitter, "")
+        self.draftTab = DraftTab()
+        self.tabs.addTab(self.draftTab, "")
+        self.tabs.currentChanged.connect(self._on_tab_changed)
+        mainLayout.addWidget(self.tabs, 1)
 
     def _build_statusbar(self):
         self.statusBar().showMessage("")
@@ -278,6 +285,10 @@ class MainWindow(QMainWindow):
 
         self.helpMenu.setTitle(tr("menu_help"))
         self.actAbout.setText(tr("menu_about"))
+
+        # Вкладки
+        self.tabs.setTabText(0, tr("tab_presets"))
+        self.tabs.setTabText(1, tr("tab_draft"))
 
         # Верхняя панель
         self.lblTitle.setText(tr("app_title"))
@@ -315,6 +326,12 @@ class MainWindow(QMainWindow):
         # но язык влияет на цвет/иконку только опосредованно; сам список не хранит
         # переведённый текст, поэтому достаточно перерисовать)
         self._refresh_preset_list()
+
+    def _on_tab_changed(self, index: int):
+        # При входе на вкладку драфта перечитываем пулы: чемпионов могли
+        # изменить на вкладке пресетов
+        if self.tabs.widget(index) is self.draftTab:
+            self.draftTab.refresh()
 
     def _on_language_changed(self):
         lang_code = self.comboLanguage.currentData()
@@ -361,6 +378,7 @@ class MainWindow(QMainWindow):
         self.listPresets.blockSignals(False)
         if 0 <= current_row < self.listPresets.count():
             self.listPresets.setCurrentRow(current_row)
+        self.draftTab.set_presets(self._presets)
 
     def _on_preset_selected(self, row: int):
         if row < 0 or row >= len(self._presets):
@@ -618,7 +636,8 @@ class MainWindow(QMainWindow):
                 "• Sort by role → damage class → tier<br>"
                 "• Save to JSON (local) and Google Sheets (cloud, shared access)<br>"
                 "• Champion and item icons<br>"
-                "• Core and situational builds<br><br>"
+                "• Core and situational builds<br>"
+                "• Draft tab: pick order, pools per side, hints on missing team roles<br><br>"
                 "Champion icons: <code>icons/champions/NAME.png</code><br>"
                 "Item icons: <code>icons/items/NAME.png</code><br><br>"
                 "Cloud sync uses a Google service account "
@@ -635,7 +654,8 @@ class MainWindow(QMainWindow):
                 "• Сортировка по роли → классу урона → тиру<br>"
                 "• Сохранение в JSON (локально) и Google Sheets (облако, общий доступ)<br>"
                 "• Иконки чемпионов и предметов<br>"
-                "• Основной и ситуативный билды<br><br>"
+                "• Основной и ситуативный билды<br>"
+                "• Вкладка драфта: порядок пиков, пулы сторон, подсказки по недостающим ролям<br><br>"
                 "Иконки чемпионов: <code>icons/champions/ИМЯ.png</code><br>"
                 "Иконки предметов: <code>icons/items/ИМЯ.png</code><br><br>"
                 "Облачная синхронизация использует сервисный аккаунт Google "
